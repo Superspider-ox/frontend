@@ -1,0 +1,197 @@
+
+.pool-market {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  font-size: 14px;
+}
+.pool-market::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse 850px 460px at 50% 0%, color-mix(in srgb, var(--primary) 5%, transparent), transparent);
+}
+.pool-market-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  color: var(--primary);
+  pointer-events: none;
+}
+.pool-market-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 5px 0 22px;
+}
+.pool-market-heading h1 {
+  margin: 0;
+  font: 650 28px/1.2 var(--font-display, serif);
+}
+.pool-market-heading > span,
+.pool-market-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pool-market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.pool-market-card {
+  min-width: 0;
+  padding: clamp(15px, 2.4vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 14px 46px color-mix(in srgb, var(--text) 8%, transparent);
+}
+.pool-market-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.pool-market-card-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 18px;
+}
+.pool-market-card-head a {
+  color: var(--primary);
+  font-size: 12px;
+  text-decoration: none;
+}
+.pool-market-card-head a:hover { text-decoration: underline; }
+.pool-market-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  margin-top: 7px;
+  color: var(--muted);
+}
+.pool-market-price strong {
+  order: -1;
+  color: var(--text);
+  font: 750 36px/1.12 var(--font-mono);
+  letter-spacing: -.065em;
+  overflow-wrap: anywhere;
+}
+.pool-market-chart {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 310px;
+  margin: 14px 0 12px;
+  padding: 15px 8px 12px;
+  border-block: 1px solid var(--border);
+}
+.pool-market-chart figcaption,
+.pool-market-reserve-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pool-market-chart figcaption > :first-child,
+.pool-market-reserve-title > :first-child { color: var(--text); font-weight: 650; }
+.pool-market-chart svg { display: block; width: 100%; min-height: 155px; margin-block: 10px 4px; overflow: visible; }
+.pool-market-chart svg:focus-visible { outline: 1px solid var(--primary); outline-offset: 4px; border-radius: 8px; }
+.pool-market-chart svg text { font: 13px var(--font-mono); fill: var(--muted); }
+.pool-market-gridline {
+  fill: none;
+  stroke: color-mix(in srgb, var(--muted) 24%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+.pool-market-area { fill: var(--primary); opacity: .08; }
+.pool-market-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  animation: pool-market-trace 600ms ease-out both;
+}
+.pool-market-halo { fill: var(--primary); opacity: .16; }
+.pool-market-dot { fill: var(--primary); stroke: var(--card); stroke-width: 1.5; }
+.pool-market-probe { fill: var(--card); stroke: var(--primary); stroke-width: 2; }
+.pool-market-chart svg .pool-market-point-label { fill: var(--text); paint-order: stroke; stroke: var(--card); stroke-width: 5; }
+.pool-market-chart-reading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pool-market-chart-reading strong { color: var(--text); font-family: var(--font-mono); }
+.pool-market-chart-empty { display: grid; place-items: center; min-height: 310px; color: var(--muted); }
+.pool-market-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.pool-market-stats > div {
+  min-width: 0;
+  padding: 8px;
+  background: var(--bg-soft);
+  border-radius: 8px;
+}
+.pool-market-stats dt,
+.pool-market-unit { color: var(--muted); font-size: 12px; }
+.pool-market-stats dd {
+  margin: 4px 0 1px;
+  font: 750 20px/1.2 var(--font-mono);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.pool-market-reserves { margin-top: 14px; }
+.pool-market-reserve-track {
+  display: flex;
+  overflow: hidden;
+  height: 7px;
+  margin: 7px 0 5px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  transform-origin: left;
+  animation: pool-market-width 600ms ease-out both;
+}
+.pool-market-reserve-track span { flex-shrink: 0; transition: width 240ms ease-out; }
+.pool-market-reserve-labels { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+.pool-market-reserve-labels strong { color: var(--text); font-family: var(--font-mono); }
+@keyframes pool-market-trace {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes pool-market-width {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 920px) {
+  .pool-market-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .pool-market-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pool-market-chart { min-height: 225px; padding-inline: 0; }
+  .pool-market-chart svg text { font-size: 17px; }
+  .pool-market-chart svg .pool-market-point-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pool-market-ambient { display: none; }
+  .pool-market-line, .pool-market-reserve-track { animation: none; }
+  .pool-market-reserve-track span { transition: none; }
+}

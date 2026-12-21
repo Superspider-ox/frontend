@@ -1,0 +1,76 @@
+/* FluxDEX theme. The exchange opts in while the other routes await review. */
+:root {
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --font-body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-data: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --motion-fast: 150ms;
+  --motion: 240ms;
+  --motion-slow: 350ms;
+  --ease-out: cubic-bezier(.2,.65,.32,1);
+  --lift: -2px;
+}
+.app-shell.exchange-theme, body:has(.exchange-theme) {
+  --bg: #f5f1e8;
+  --bg-soft: #f2eee5;
+  --card: #fffcf6;
+  --card-hover: #f8f3ea;
+  --border: #ded7c9;
+  --border-strong: #b8aa96;
+  --text: #29261f;
+  --muted: #60594e;
+  --primary: #9c4226;
+  --primary-hover: #82341d;
+  --primary-soft: #f4e2d4;
+  --on-primary: #fffaf2;
+  --success: #256948;
+  --success-soft: #e3eee2;
+  --danger: #ae3932;
+  --danger-soft: #f7e6e1;
+  --warning: #80561c;
+  --warning-soft: #f5e9cf;
+  --overlay: rgb(40 32 20 / .38);
+  --shadow-sm: 0 1px 2px rgb(41 30 13 / .05);
+  --shadow-card: 0 5px 20px rgb(41 30 13 / .045);
+  --shadow-lg: 0 16px 48px rgb(41 30 13 / .15);
+  --ambient-rgb: 170, 101, 48;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-data);
+  --radius-lg: var(--radius-card);
+  --radius-md: var(--radius-control);
+}
+html[data-theme="dark"] :is(.app-shell.exchange-theme, body:has(.exchange-theme)) {
+  --bg: #1b1915;
+  --bg-soft: #24211b;
+  --card: #2a261f;
+  --card-hover: #332e25;
+  --border: #453e32;
+  --border-strong: #6c5f4d;
+  --text: #f4ebdb;
+  --muted: #c2b4a0;
+  --primary: #edab80;
+  --primary-hover: #f4c29f;
+  --primary-soft: #4d3528;
+  --on-primary: #2e1a10;
+  --success: #93c9a3;
+  --success-soft: #2d4031;
+  --danger: #f09688;
+  --danger-soft: #4e2f2b;
+  --warning: #e7be7d;
+  --warning-soft: #473722;
+  --overlay: rgb(15 12 8 / .65);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .12);
+  --shadow-card: 0 5px 20px rgb(0 0 0 / .13);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / .28);
+  --ambient-rgb: 240, 174, 113;
+}

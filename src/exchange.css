@@ -1,0 +1,173 @@
+
+.exchange-theme {
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+.exchange-ambience {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.exchange-theme .topbar {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  padding-block: var(--space-4);
+}
+.exchange-theme .brand-name {
+  font: 750 22px/1 var(--font-display);
+  letter-spacing: -.045em;
+}
+.exchange-theme .brand-mark {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: var(--radius-control);
+}
+.exchange-theme .nav {
+  position: relative;
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+.exchange-theme .nav-indicator {
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  transition: transform var(--motion) var(--ease-out), width var(--motion) var(--ease-out);
+}
+.exchange-theme .nav-link {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-pill);
+}
+.exchange-theme .nav-link.active {
+  background: transparent;
+  box-shadow: none;
+}
+.exchange-page {
+  width: min(100%, 968px);
+  margin-inline: auto;
+}
+.exchange-heading {
+  margin: clamp(var(--space-3), 4vw, var(--space-7)) 0 var(--space-6);
+  animation: exchange-enter var(--motion) var(--ease-out) both;
+}
+.exchange-heading h1 {
+  margin: 0;
+  font: 650 clamp(40px, 7vw, 68px)/1.08 var(--font-display);
+  letter-spacing: -.065em;
+}
+.exchange-heading p {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+}
+.exchange-theme .swap-layout {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.exchange-theme :is(.swap-panel, .mechanism-panel, .swap-insight-header, .replay-panel) {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
+  animation: exchange-enter var(--motion) var(--ease-out) both;
+}
+.exchange-theme .swap-insight-header { animation-delay: 55ms; }
+.exchange-theme .mechanism-panel { animation-delay: 110ms; }
+.exchange-theme :is(.panel-head h2, .swap-insight-header h2, .modal h2) {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.exchange-theme .swap-insight-header h2 { font-size: clamp(16px, 2vw, 19px); }
+.exchange-theme .swap-insight { gap: var(--space-3); }
+.exchange-theme .swap-ticket {
+  border-radius: var(--radius-card);
+  margin-block: var(--space-4);
+}
+.exchange-theme .swap-ticket .token-field { padding: var(--space-4); }
+.exchange-theme .field-balance, .exchange-theme .info-row > :last-child,
+.exchange-theme .tx-hash .mono, .exchange-theme .wallet-menu-address {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+.exchange-theme .swap-ticket :is(.amount-input, .amount-text) {
+  font-family: var(--font-data);
+  letter-spacing: -.075em;
+}
+.exchange-theme .token-select {
+  background: var(--card);
+  border-radius: var(--radius-pill);
+}
+.exchange-theme .curve-chart .chart-curve { stroke: var(--border-strong); }
+.exchange-theme .curve-chart .chart-highlight { stroke: var(--primary); }
+.exchange-theme .curve-chart .chart-marker { transition: transform var(--motion) var(--ease-out); }
+.exchange-theme :is(.action-button,.wallet-button,.arrow-button,.icon-button,.pill-button,.token-select,.small-button,.token-row) {
+  transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion) var(--ease-out), border-color var(--motion) var(--ease-out), color var(--motion) var(--ease-out);
+}
+@media (hover: hover) {
+  .exchange-theme :is(.action-button,.wallet-button,.arrow-button,.icon-button,.pill-button,.token-select,.small-button,.token-row):hover:not(:disabled) {
+    transform: translateY(var(--lift));
+  }
+}
+.exchange-theme :is(.action-button,.wallet-button,.arrow-button,.icon-button,.pill-button,.token-select,.small-button,.token-row):active:not(:disabled) {
+  transform: translateY(1px) scale(.98);
+}
+.exchange-theme .ripple { animation-duration: var(--motion-slow); }
+.exchange-theme .modal-overlay { backdrop-filter: blur(5px); }
+.exchange-theme .modal:not(.is-closing) { animation: exchange-dialog var(--motion) var(--ease-out) both; }
+.exchange-theme .token-row { animation: exchange-enter var(--motion-fast) var(--ease-out) both; }
+.exchange-theme .token-row:nth-child(2) { animation-delay: 45ms; }
+.exchange-theme .token-row:nth-child(3) { animation-delay: 90ms; }
+.exchange-theme .token-row:nth-child(n + 4) { animation-delay: 135ms; }
+.exchange-theme .tx-complete svg {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  animation: exchange-check var(--motion-slow) var(--ease-out) forwards;
+}
+.exchange-theme .swap-panel.shake { animation: shake var(--motion-slow) var(--ease-out); }
+.exchange-theme .amount-text.is-up { animation: exchange-increase var(--motion-slow) var(--ease-out); }
+.exchange-theme .amount-text.is-down { animation: exchange-decrease var(--motion-slow) var(--ease-out); }
+.token-letter { display: none; }
+.exchange-theme .token-icon { display: none; }
+.exchange-theme .token-letter {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  font: 750 .68em/1 var(--font-data);
+  color: var(--text);
+  background: color-mix(in srgb, var(--token-brand) 25%, var(--card));
+}
+@keyframes exchange-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes exchange-dialog {
+  from { opacity: 0; transform: scale(.975); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes exchange-check { to { stroke-dashoffset: 0; } }
+@keyframes exchange-increase { from { color: var(--success); } to { color: var(--text); } }
+@keyframes exchange-decrease { from { color: var(--danger); } to { color: var(--text); } }
+@media (max-width: 800px) {
+  .exchange-theme .swap-layout { grid-template-columns: minmax(0,1fr); max-width: none; }
+  .exchange-page { max-width: 540px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exchange-ambience { display: none; }
+  .exchange-theme *, .exchange-theme *::before, .exchange-theme *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .exchange-theme .tx-complete svg { stroke-dashoffset: 0; }
+}
+
+.curve-placeholder {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
