@@ -1,5 +1,5 @@
-import { mockAdapter, TOKENS } from "./mock";
-import { createRealAdapter } from "./real";
+import { mockAdapter, TOKENS as mockTokens } from "./mock";
+import { createRealAdapter, realTokens } from "./real";
 import { isRealConfigured, missingContractConfig } from "./config";
 import type { DexAdapter, Result, TxPhase, TxStatus, TxStatusListener } from "./adapter";
 
@@ -12,7 +12,8 @@ if (usingMock && import.meta.env.DEV) {
   console.info(`[FluxDEX] 当前使用本地模拟数据，接入真实合约还缺：\n- ${missingContractConfig().join("\n- ")}`);
 }
 
-export { TOKENS, mockAdapter };
+export const TOKENS = usingMock ? mockTokens : realTokens;
+export { mockAdapter };
 export type { DexAdapter, Result, TxPhase, TxStatus, TxStatusListener };
 export {
   contractAddress,

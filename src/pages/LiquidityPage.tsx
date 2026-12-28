@@ -54,7 +54,7 @@ export function LiquidityPage() {
 
   useEffect(() => {
     void Promise.all([api.getPool(address ?? undefined), api.getToken(address ?? undefined)]).then(([poolRes, tokenRes]) => {
-      if (poolRes.ok) setPools(poolRes.data);
+      setPools(poolRes.ok ? poolRes.data : []);
       if (tokenRes.ok) setTokens(tokenRes.data);
     });
   }, [address]);
@@ -196,12 +196,14 @@ export function LiquidityPage() {
   const myAmountA = totalLp > 0n ? (BigInt(pool.reserveA) * myLp) / totalLp : 0n;
   const myAmountB = totalLp > 0n ? (BigInt(pool.reserveB) * myLp) / totalLp : 0n;
   const removeRaw = ((myLp * BigInt(removePercent)) / 100n).toString();
+  const needsLpApproval = pool.lpAllowance !== undefined && BigInt(pool.lpAllowance) < BigInt(removeRaw);
   const removeRatio = shareOf(BigInt(removeRaw), myLp);
   const removeAmountA = (myAmountA * BigInt(Math.round(removeRatio * 10000))) / BASIS;
   const removeAmountB = (myAmountB * BigInt(Math.round(removeRatio * 10000))) / BASIS;
 
   const runRemove = async () => {
     if (!address || txActive || !hasPosition || removePercent === 0) return;
+    if (needsLpApproval) return runApprove(pool.address, "LP", () => void refreshAll());
     setTx({ kind: "remove", phase: "confirming" });
     try {
       const res = await api.removeLiquidity(pool.address, removeRaw, (status) =>
@@ -463,7 +465,7 @@ export function LiquidityPage() {
                 </div>
               </div>
               <button className="action-button" onPointerDown={ripple} onClick={() => void runRemove()} disabled={txActive || removePercent === 0}>
-                {txActive ? "移除中…" : "移除流动性"}
+                {needsLpApproval ? "授权 LP" : txActive ? "移除中…" : "移除流动性"}
               </button>
               {tx?.kind === "remove" ? (
                 <TxStatusPanel

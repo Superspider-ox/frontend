@@ -1,6 +1,6 @@
 import deployedAddresses from "../../addresses.json";
 
-const env = import.meta.env;
+const env = import.meta.env ?? {};
 
 // 本组约定（A2）：演示只用本地节点，链 ID 31337，RPC 为 http://127.0.0.1:8545
 export const NETWORK = {
@@ -23,7 +23,7 @@ export type ContractName = "AMMToken" | "WrappedETH" | "TestToken" | "PoolFactor
 
 export const REQUIRED_CONTRACTS: ContractName[] = ["AMMToken", "WrappedETH", "PoolFactory", "LiquidityPool", "SwapRouter"];
 
-const deployed: Record<string, string> = deployedAddresses;
+const deployed: Partial<Record<ContractName, string>> = deployedAddresses;
 
 export function contractAddress(name: ContractName): string {
   return (deployed[name] ?? "").trim();
@@ -44,15 +44,21 @@ export const API_ROUTES = {
   records: "/api/records"
 } as const;
 
-// TODO(组员2/组员3/组员5): 把 Hardhat artifacts 里各合约的 abi 填进来（artifacts/contracts/**/*.json 的 abi 字段）
-// TODO(组员2): 合并到团队仓库后确认 addresses.json 的路径与键名，TestToken、多个池子的地址如何登记
-export const CONTRACT_ABIS: Record<ContractName, unknown[]> = {
-  AMMToken: [],
-  WrappedETH: [],
-  TestToken: [],
-  PoolFactory: [],
-  LiquidityPool: [],
-  SwapRouter: []
+const erc20 = [
+  "function balanceOf(address) view returns(uint256)",
+  "function allowance(address,address) view returns(uint256)",
+  "function approve(address,uint256) returns(bool)"
+];
+export const CONTRACT_ABIS = {
+  AMMToken: erc20, WrappedETH: erc20, TestToken: erc20,
+  PoolFactory: ["function getPool(address,address) view returns(address)"],
+  LiquidityPool: [...erc20, "function token0() view returns(address)", "function token1() view returns(address)",
+    "function getReserves() view returns(uint256,uint256)", "function totalSupply() view returns(uint256)"],
+  SwapRouter: [
+    "function swapExactTokensForTokens(uint256,uint256,address,address,address,uint256)",
+    "function addLiquidity(address,address,uint256,uint256,uint256,uint256,address,uint256)",
+    "function removeLiquidity(address,address,uint256,uint256,uint256,address,uint256)"
+  ]
 };
 
 // 真实适配器需要的最小配置：五个必须合约的地址与 ABI。缺任何一项就继续用本地模拟数据。

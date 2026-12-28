@@ -85,6 +85,7 @@ export function SwapPage() {
       setQuoting(false);
       return;
     }
+    setQuote(null);
     setQuoting(true);
     void api.getQuote(tokenInAddress, tokenOutAddress, raw, slippage).then((res) => {
       if (cancelled) return;
