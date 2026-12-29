@@ -155,8 +155,7 @@ export function createRealAdapter(): DexAdapter {
       const p = await get<PoolData>(API_ROUTES.pool,params,()=>chainPool(provider,account));
       const [reserveA,reserveB] = ordered(p);
       return [{address:pool,tokenA:realTokens[0],tokenB:realTokens[1],reserveA,reserveB,
-        totalLiquidity:p.totalSupply,myLpAmount:p.lpBalance ?? "0",feePercent:FEE_PERCENT,
-        lpAllowance:account ? String(await lp(provider).allowance(account,router)) : "0"}];
+        totalLiquidity:p.totalSupply,myLpAmount:p.lpBalance ?? "0",feePercent:FEE_PERCENT}];
     }),
     getQuote: (tokenIn,tokenOut,amountIn,slippage) => result(async () => {
       const bps = Math.round(slippage*100);
@@ -185,12 +184,10 @@ export function createRealAdapter(): DexAdapter {
     addLiquidity: p => writeTx(p.onStatus,async (c,signer) => c.addLiquidity(
       p.tokenA,p.tokenB,p.amountA,p.amountB,minimum(BigInt(p.amountA)),minimum(BigInt(p.amountB)),
       await signer.getAddress(),deadline())),
-    removeLiquidity: (address,amount,status) => writeTx(status,async (c,signer) => {
+    removeLiquidity: (address,amount,status) => writeTx(status,async (_,signer) => {
       if (!same(address,pool)) throw new AppError("UNKNOWN","资金池地址不一致");
-      const p = await chainPool(signer);
-      const [a,b] = ordered(p);
-      const share = (r:string) => minimum(BigInt(r)*BigInt(amount)/BigInt(p.totalSupply));
-      return c.removeLiquidity(amm,weth,amount,share(a),share(b),await signer.getAddress(),deadline());
+      // 正式池按 msg.sender 记账，须由持有人直接赎回。
+      return lp(signer).removeLiquidity(amount, await signer.getAddress());
     })
   };
 }

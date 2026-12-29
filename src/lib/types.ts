@@ -26,7 +26,6 @@ export interface PoolInfo {
   reserveA: string;
   reserveB: string;
   totalLiquidity: string;
-  lpAllowance?: string;
   myLpAmount: string;
   feePercent: number;
 }

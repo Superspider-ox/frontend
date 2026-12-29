@@ -52,12 +52,13 @@ const erc20 = [
 export const CONTRACT_ABIS = {
   AMMToken: erc20, WrappedETH: erc20, TestToken: erc20,
   PoolFactory: ["function getPool(address,address) view returns(address)"],
-  LiquidityPool: [...erc20, "function token0() view returns(address)", "function token1() view returns(address)",
-    "function getReserves() view returns(uint256,uint256)", "function totalSupply() view returns(uint256)"],
+  LiquidityPool: ["function balanceOf(address) view returns(uint256)",
+    "function removeLiquidity(uint256,address) returns(uint256,uint256)",
+    "function token0() view returns(address)", "function token1() view returns(address)",
+    "function getReserves() view returns(uint112,uint112)", "function totalSupply() view returns(uint256)"],
   SwapRouter: [
     "function swapExactTokensForTokens(uint256,uint256,address,address,address,uint256)",
-    "function addLiquidity(address,address,uint256,uint256,uint256,uint256,address,uint256)",
-    "function removeLiquidity(address,address,uint256,uint256,uint256,address,uint256)"
+    "function addLiquidity(address,address,uint256,uint256,uint256,uint256,address,uint256)"
   ]
 };
 

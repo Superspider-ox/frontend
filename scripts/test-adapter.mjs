@@ -46,18 +46,18 @@ globalThis.window = {ethereum:{async request({method,params}) {
   if(method==="eth_estimateGas") {calls.push(params[0]); throw Error("test stop before signing");}
   throw Error(method);
 }}};
-await api.approve(p);
+await api.approve(a);
 await api.swap({amountIn:"10",amountOutMin:"1",tokenIn:a,tokenOut:b,recipient:user,deadline:100});
 await api.addLiquidity({amountA:"1000",amountB:"100",tokenA:a,tokenB:b});
 await api.removeLiquidity(p,"10");
 const abi = new Interface(["function approve(address,uint256)",
   "function swapExactTokensForTokens(uint256,uint256,address,address,address,uint256)",
   "function addLiquidity(address,address,uint256,uint256,uint256,uint256,address,uint256)",
-  "function removeLiquidity(address,address,uint256,uint256,uint256,address,uint256)"]);
-assert.deepEqual(calls.map(c=>c.to),[p,r,r,r]);
+  "function removeLiquidity(uint256,address)"]);
+assert.deepEqual(calls.map(c=>c.to),[a,r,r,p]);
 const decoded = calls.map(c=>abi.parseTransaction(c));
 assert.equal(decoded[0].args[0],r);
 assert.deepEqual([...decoded[1].args],[10n,1n,a,b,user,100n]);
 assert.deepEqual([...decoded[2].args].slice(0,7),[a,b,1000n,100n,995n,99n,user]);
-assert.deepEqual([...decoded[3].args].slice(0,6),[a,b,10n,497n,49n,user]);
+assert.deepEqual([...decoded[3].args],[10n,user]);
 console.log("Adapter reads and unsigned wallet calldata passed");

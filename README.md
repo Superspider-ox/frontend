@@ -1,10 +1,12 @@
 # FluxDEX 前端｜基于 AMM 的通证交易平台
 
-组员 4 负责 React 前端、钱包交互与前端测试。仓库仅含前端。接口适配基线为 `026d974`，对应组员 5 提供的 AMM 软件模块。**当前已完成代码适配和离线验证，真实部署、钱包签名与全链路验收仍待完成。**
+组员 4 负责 React 前端、钱包交互与前端测试。仓库仅含前端。当前移除流程对应组员 5 的正式池集成修复版，旧版模拟池不适用。**当前已完成代码适配和离线验证，真实部署、钱包签名与全链路验收仍待完成。**
 
 ## 下次接手先读
 
-1. 先运行 `git status -sb` 和 `git log -3 --oneline`，保留工作区未提交的报告与资料。先完善报告，暂不改页面样式。原有珍珠虹彩、玻璃面板、深浅主题和减少动效偏好均应保留。
+新版分支为 `feature/integration`，基于 `main` 的 `ac280db`。请从新版分支下载代码。
+
+1. 先运行 `git status -sb` 和 `git log -3 --oneline`，保留工作区未提交的报告与资料。当前重点是正式池接口对齐，详见 [交接记录](HANDOFF.md)。原有珍珠虹彩、玻璃面板、深浅主题和减少动效偏好均应保留。
 2. 在原工作区打开本地 `docs/组员4报告工作稿.md`，里面有两份 WPS 文档入口、可粘贴正文、用例和截图位置。该文件不随公开仓库发布。协作文档保留原编号和段落格式，设计图先审核再插入。
 3. 拿到最终部署后按下文联调。检查真实模式、钱包网络、部署版本和健康接口，再取证。未测项填“待测”。模拟截图、组员 5 的测试日志和旧交易哈希不能作为本轮前端验收证据。
 
@@ -13,7 +15,7 @@
 | 页面 | 功能 | 入口 |
 |---|---|---|
 | 兑换 `/` | 选币、反向兑换、滑点、授权、确认、费用、储备曲线联动和回放 | `src/pages/SwapPage.tsx`、`src/components/TxReplay.tsx` |
-| 流动性 `/liquidity` | 双币授权、按比例添加、LP 份额、LP 授权与赎回 | `src/pages/LiquidityPage.tsx` |
+| 流动性 `/liquidity` | 双币授权、按比例添加、LP 份额、直接赎回 | `src/pages/LiquidityPage.tsx` |
 | 池子概览 `/pool` | 价格、储备、交易量、份额和曲线读数 | `src/pages/PoolOverviewPage.tsx` |
 | 池子详情 `/pool/:poolAddress` | 成交走势、记录、无常损失模拟 | `src/pages/PoolPage.tsx` |
 
@@ -46,11 +48,11 @@ npm run dev
 |---|---|
 | /api/health | 同步脚本检查链 ID 和索引错误 |
 | /api/token | 按 account、token、spender 逐币查余额和路由授权 |
-| /api/pool | 按 token0/1 对齐储备，读取 totalSupply、lpBalance。LP 授权直接查链 |
+| /api/pool | 按 token0/1 对齐储备，读取 totalSupply、lpBalance |
 | /api/quote | amountIn 用普通代币数量，slippageBps 用基点，0.5% 传 50。返回 amountOutMin 为最小单位 |
 | /api/records | 分页读取 data.items，按事件和币对整理方向、时间与哈希 |
 
-读接口解析 success/data。代币、池子、报价在网络失败或 HTTP 5xx 时尝试直读 RPC。写操作经钱包调用 approve、swapExactTokensForTokens、addLiquidity、removeLiquidity。移除前检查 LP 对路由的授权。
+读接口解析 success/data。代币、池子、报价在网络失败或 HTTP 5xx 时尝试直读 RPC。写操作经钱包调用 approve、swapExactTokensForTokens、addLiquidity、removeLiquidity。正式池份额不可授权，移除由钱包直接调用池子的 removeLiquidity(uint256,address)，接收人为签名账户。
 
 ## 剩余工作与协作
 
@@ -63,7 +65,7 @@ npm run dev
 | 组员 5 | 确认 Router、后端、索引和集成脚本，核对兑换数值并提供图 2.7 |
 | 组员 6 | 汇总报告、统一格式和结论 |
 
-联调顺序为未连接浏览 → 连接测试钱包 → 授权与正反向兑换 → 添加流动性 → 授权 LP 并移除 → 核对事件、余额、份额及索引。再测错链、拒签、余额不足、授权不足与停服。
+联调顺序为未连接浏览 → 连接测试钱包 → 授权与正反向兑换 → 添加流动性 → 直接移除部分份额 → 核对事件、余额、份额及索引。再测错链、拒签、余额不足、授权不足与停服。
 
 测试报告按云文档实际编号填写。2.1 图 2.4 为钱包连接，2.2 图 2.5 为兑换成功及哈希，图 2.6 为 LP 数量和占比，表 2.6 后图 2.8 由错链与拒签两张截图组成。共 5 张原图、4 幅插图。
 
